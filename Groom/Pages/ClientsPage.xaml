@@ -1,0 +1,230 @@
+﻿<Page x:Class="Groom.Pages.ClientsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Клиенты и питомцы"
+      Background="#F3F5F9">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и кнопка возврата -->
+        <Grid Grid.Row="0" Margin="0,0,0,25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Клиенты и питомцы"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="#29334A"/>
+
+                <TextBlock Text="Управление клиентами и их питомцами"
+                           FontSize="14"
+                           Foreground="#8992A5"
+                           Margin="0,7,0,0"/>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="← На главную"
+                    Padding="16,10"
+                    VerticalAlignment="Center"
+                    Background="White"
+                    Foreground="#29334A"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="BackButton_Click"/>
+        </Grid>
+
+        <!-- Основная область -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="15"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Клиенты -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="15"
+                    Padding="20">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Клиенты"
+                               FontSize="19"
+                               FontWeight="Bold"
+                               Foreground="#29334A"
+                               Margin="0,0,0,15"/>
+
+                    <TextBox x:Name="SearchClientInput"
+                             Grid.Row="1"
+                             Height="38"
+                             Padding="10"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             BorderBrush="#DCE1EA"
+                             Margin="0,0,0,15"
+                             ToolTip="Поиск по фамилии, имени или телефону"
+                             TextChanged="SearchClientInput_TextChanged"/>
+
+                    <DataGrid x:Name="ClientsGrid"
+                              Grid.Row="2"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              SelectionChanged="ClientsGrid_SelectionChanged"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              BorderThickness="0"
+                              RowHeight="38">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Фамилия"
+                                                Binding="{Binding Familiya}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Имя"
+                                                Binding="{Binding Name}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Телефон"
+                                                Binding="{Binding Phone}"
+                                                Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="3"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,15,0,0">
+
+                        <Button Content="Добавить"
+                                Padding="14,9"
+                                Background="#6679D8"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="AddClientButton_Click"/>
+
+                        <Button Content="Изменить"
+                                Padding="14,9"
+                                Margin="8,0,0,0"
+                                Background="#EEF0FA"
+                                Foreground="#29334A"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="EditClientButton_Click"/>
+
+                        <Button Content="Удалить"
+                                Padding="14,9"
+                                Margin="8,0,0,0"
+                                Background="#FCEBEC"
+                                Foreground="#C44747"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="DeleteClientButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Питомцы -->
+            <Border Grid.Column="2"
+                    Background="White"
+                    CornerRadius="15"
+                    Padding="20">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                        <TextBlock Text="Питомцы клиента"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   Foreground="#29334A"/>
+
+                        <TextBlock x:Name="SelectedClientText"
+                                   Text="Выберите клиента"
+                                   FontSize="13"
+                                   Foreground="#8992A5"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="PetsGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              BorderThickness="0"
+                              RowHeight="38">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Кличка"
+                                                Binding="{Binding PetName}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Пол"
+                                                Binding="{Binding Gender}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Дата рождения"
+                                                Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}"
+                                                Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,15,0,0">
+
+                        <Button Content="Добавить"
+                                Padding="14,9"
+                                Background="#6679D8"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="AddPetButton_Click"/>
+
+                        <Button Content="Изменить"
+                                Padding="14,9"
+                                Margin="8,0,0,0"
+                                Background="#EEF0FA"
+                                Foreground="#29334A"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="EditPetButton_Click"/>
+
+                        <Button Content="Удалить"
+                                Padding="14,9"
+                                Margin="8,0,0,0"
+                                Background="#FCEBEC"
+                                Foreground="#C44747"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="DeletePetButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

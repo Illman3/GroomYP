@@ -1,0 +1,116 @@
+﻿<Window x:Class="Groom.Pages.AppointmentServicesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Услуги записи"
+        Height="650"
+        Width="850"
+        MinHeight="550"
+        MinWidth="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#F3F5F8" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Услуги записи"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="10"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="130"/>
+                </Grid.ColumnDefinitions>
+
+                <ComboBox x:Name="ServiceInput"
+                          Height="35"
+                          DisplayMemberPath="ServiceName"
+                          SelectedValuePath="ServiceID"/>
+
+                <TextBox x:Name="QuantityInput"
+                         Grid.Column="1"
+                         Height="35"
+                         Margin="10,0"
+                         Text="1"
+                         Padding="8"/>
+
+                <Button Grid.Column="2"
+                        Content="Добавить"
+                        Height="35"
+                        Background="#3978C5"
+                        Foreground="White"
+                        Click="AddServiceButton_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="15">
+
+            <DataGrid x:Name="ServicesGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      SelectionMode="Single"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="None">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Услуга"
+                                        Binding="{Binding ServiceName}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Количество"
+                                        Binding="{Binding Quantity}"
+                                        Width="100"/>
+
+                    <DataGridTextColumn Header="Цена за единицу"
+                                        Binding="{Binding Price, StringFormat=N2}"
+                                        Width="150"/>
+
+                    <DataGridTextColumn Header="Сумма"
+                                        Binding="{Binding Total, StringFormat=N2}"
+                                        Width="150"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    Margin="0,15,0,0">
+
+            <Button Content="Удалить выбранную услугу"
+                    Height="38"
+                    Width="210"
+                    Click="DeleteServiceButton_Click"/>
+        </StackPanel>
+
+        <Grid Grid.Row="4" Margin="0,15,0,0">
+            <TextBlock x:Name="TotalText"
+                       Text="Итого: 0,00 руб."
+                       FontSize="21"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+
+            <Button Content="Закрыть"
+                    Width="110"
+                    Height="38"
+                    HorizontalAlignment="Right"
+                    Click="CloseButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

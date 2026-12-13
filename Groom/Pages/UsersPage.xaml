@@ -1,0 +1,124 @@
+﻿<Page x:Class="Groom.Pages.UsersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Управление пользователями"
+      Background="#F3F5F9">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и кнопка возврата -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Управление пользователями"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#29334A"/>
+
+                <TextBlock Text="Просмотр пользователей и изменение их ролей"
+                           FontSize="14"
+                           Foreground="#8992A5"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="← На главную"
+                    Width="130"
+                    Height="38"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="BackButton_Click"/>
+        </Grid>
+
+        <!-- Таблица пользователей -->
+        <DataGrid x:Name="UsersGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionChanged="UsersGrid_SelectionChanged"
+                  Background="White"
+                  BorderThickness="0"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding UserID}"
+                                    Width="55"/>
+
+                <DataGridTextColumn Header="Фамилия"
+                                    Binding="{Binding Familiya}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Имя"
+                                    Binding="{Binding Name}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Отчество"
+                                    Binding="{Binding Otchestvo}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Логин"
+                                    Binding="{Binding Login}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Телефон"
+                                    Binding="{Binding Phone}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Роль"
+                                    Binding="{Binding RoleName}"
+                                    Width="*"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель изменения роли -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="18"
+                Margin="0,15,0,0">
+
+            <StackPanel>
+
+                <TextBlock Text="Изменение роли выбранного пользователя"
+                           FontWeight="Bold"
+                           FontSize="16"
+                           Foreground="#29334A"
+                           Margin="0,0,0,12"/>
+
+                <ComboBox x:Name="RoleComboBox"
+                          Height="38"
+                          Width="240"
+                          HorizontalAlignment="Left"
+                          Margin="0,0,0,15"/>
+
+                <Button Content="Изменить роль"
+                        Width="180"
+                        Height="40"
+                        HorizontalAlignment="Left"
+                        Background="#6679D8"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="ChangeRoleButton_Click"/>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Page>

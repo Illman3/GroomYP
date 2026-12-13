@@ -1,0 +1,84 @@
+﻿<Window x:Class="Groom.Pages.AppointmentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Запись на груминг"
+        Height="750"
+        Width="600"
+        MinHeight="600"
+        MinWidth="550"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+
+    <Grid Background="#F3F5F8">
+        <Border Background="White"
+                CornerRadius="12"
+                Margin="25"
+                Padding="25">
+
+            <StackPanel>
+                <TextBlock x:Name="WindowTitle"
+                           Text="Новая запись"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Margin="0,0,0,20"/>
+
+                <TextBlock Text="Питомец"/>
+                <ComboBox x:Name="PetInput"
+                          Height="35"
+                          Margin="0,5,0,15"
+                          DisplayMemberPath="DisplayName"
+                          SelectedValuePath="PetID"/>
+
+                <TextBlock Text="Грумер"/>
+                <ComboBox x:Name="GroomerInput"
+                          Height="35"
+                          Margin="0,5,0,15"
+                          DisplayMemberPath="DisplayName"
+                          SelectedValuePath="UserID"/>
+
+                <TextBlock Text="Дата записи"/>
+                <DatePicker x:Name="DateInput"
+                            Height="35"
+                            Margin="0,5,0,15"/>
+
+                <TextBlock Text="Время записи (например, 14:30)"/>
+                <TextBox x:Name="TimeInput"
+                         Height="35"
+                         Padding="8"
+                         Margin="0,5,0,15"/>
+
+                <TextBlock Text="Статус"/>
+                <ComboBox x:Name="StatusInput"
+                          Height="35"
+                          Margin="0,5,0,15"
+                          DisplayMemberPath="StatusName"
+                          SelectedValuePath="StatusID"/>
+
+                <TextBlock Text="Комментарий"/>
+                <TextBox x:Name="CommentInput"
+                         Height="70"
+                         Padding="8"
+                         Margin="0,5,0,15"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"/>
+
+                <TextBlock x:Name="ErrorText"
+                           Foreground="Red"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,10"/>
+
+                <Button Content="Сохранить"
+                        Height="40"
+                        Background="#3978C5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Click="SaveButton_Click"/>
+
+                <Button Content="Отмена"
+                        Height="35"
+                        Margin="0,10,0,0"
+                        Click="CancelButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

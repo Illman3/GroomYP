@@ -1,0 +1,80 @@
+﻿<Window x:Class="Groom.Pages.PetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Питомец"
+        Height="700"
+        Width="600"
+        MinHeight="550"
+        MinWidth="550"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+
+    <Grid Background="#F3F5F8">
+        <Border Background="White"
+                CornerRadius="12"
+                Margin="25"
+                Padding="25">
+
+            <StackPanel>
+                <TextBlock x:Name="WindowTitle"
+                           Text="Добавление питомца"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Margin="0,0,0,25"/>
+
+                <TextBlock Text="Кличка питомца"/>
+                <TextBox x:Name="PetNameInput"
+                         Height="35"
+                         Margin="0,5,0,15"
+                         Padding="8"/>
+
+                <TextBlock Text="Порода"/>
+                <ComboBox x:Name="BreedInput"
+                          Height="35"
+                          Margin="0,5,0,15"
+                          DisplayMemberPath="BreedName"
+                          SelectedValuePath="BreedID"/>
+
+                <TextBlock Text="Дата рождения"/>
+                <DatePicker x:Name="BirthDateInput"
+                            Height="35"
+                            Margin="0,5,0,15"/>
+
+                <TextBlock Text="Пол"/>
+                <ComboBox x:Name="GenderInput"
+                          Height="35"
+                          Margin="0,5,0,15"
+                          SelectedValuePath="Content">
+                    <ComboBoxItem Content="Самец"/>
+                    <ComboBoxItem Content="Самка"/>
+                </ComboBox>
+
+                <TextBlock Text="Дополнительная информация"/>
+                <TextBox x:Name="NotesInput"
+                         Height="75"
+                         Margin="0,5,0,15"
+                         Padding="8"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"/>
+
+                <TextBlock x:Name="ErrorText"
+                           Foreground="Red"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,10"/>
+
+                <Button Content="Сохранить"
+                        Height="40"
+                        Background="#3978C5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Click="SaveButton_Click"/>
+
+                <Button Content="Отмена"
+                        Height="35"
+                        Margin="0,10,0,0"
+                        Click="CancelButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

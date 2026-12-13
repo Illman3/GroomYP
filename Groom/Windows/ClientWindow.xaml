@@ -1,0 +1,93 @@
+﻿<Window x:Class="Groom.Pages.ClientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Клиент"
+        Height="650"
+        Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F3F5F9">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="WindowTitle"
+                   Text="Новый клиент"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   Foreground="#29334A"
+                   Margin="0,0,0,22"/>
+
+        <StackPanel Grid.Row="1">
+
+            <TextBlock Text="Фамилия"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+            <TextBox x:Name="FamiliyaInput"
+                     Height="38"
+                     Padding="10"
+                     Margin="0,0,0,14"/>
+
+            <TextBlock Text="Имя"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+            <TextBox x:Name="NameInput"
+                     Height="38"
+                     Padding="10"
+                     Margin="0,0,0,14"/>
+
+            <TextBlock Text="Отчество"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+            <TextBox x:Name="OtchestvoInput"
+                     Height="38"
+                     Padding="10"
+                     Margin="0,0,0,14"/>
+
+            <TextBlock Text="Телефон"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+            <TextBox x:Name="PhoneInput"
+                     Height="38"
+                     Padding="10"
+                     Margin="0,0,0,14"/>
+
+            <TextBlock Text="Электронная почта"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+            <TextBox x:Name="EmailInput"
+                     Height="38"
+                     Padding="10"/>
+
+            <TextBlock x:Name="ErrorText"
+                       Foreground="#D64545"
+                       TextWrapping="Wrap"
+                       Margin="0,12,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+
+            <Button Content="Отмена"
+                    Padding="18,10"
+                    Background="#E8EBF2"
+                    Foreground="#29334A"
+                    BorderThickness="0"
+                    Margin="0,0,10,0"
+                    Click="CancelButton_Click"/>
+
+            <Button Content="Сохранить"
+                    Padding="18,10"
+                    Background="#6679D8"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="SaveButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
